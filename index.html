@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pengurusan Bank Soalan SAKJ & UPKK</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useMemo } = React;
+
+        // Data awal berdasarkan pautan HTML yang diberikan
+        const initialData = [
+            { id: 1, subject: 'Faraid', category: 'SAKJ', year: '2024', link: 'https://www.dropbox.com/scl/fo/an3q9dgdu0bqwlarv59e1/AMgXiPEEV526kWvVkB8XHI8?rlkey=bymsv5bx00i0wrhbwcxv70cuy&st=lv81cj2h&dl=0' },
+            { id: 2, subject: 'Bahasa Arab', category: 'SAKJ', year: '2024', link: 'https://www.dropbox.com/scl/fo/homq7zors7x5bgbv88tkn/AJeC0KeON6PjREo-BmemSW0?rlkey=1epyfmlaukk1qjvxyuppkzprk&st=59upqbhe&dl=0' },
+            { id: 3, subject: 'Akhlak', category: 'SAKJ', year: '2024', link: 'https://www.dropbox.com/scl/fo/xcedfgclxsnnsd9jmem09/AMu6j-NR8ebf9R6bYUlwBvs?rlkey=hubdtsubb99rheitu1fspyetv&st=ldbjocnz&dl=0' },
+            { id: 4, subject: 'Faraid & Tafsir', category: 'SAKJ', year: '2024', link: 'https://www.dropbox.com/scl/fo/snlhubaidieryw956tgfc/AA4eC_k2bIhQx-VXmbK5YGA?rlkey=koxy8jy43o11o82p5fd8pfluy&st=irbr0bd0&dl=0' },
+            { id: 5, subject: 'Sirah', category: 'SAKJ', year: '2024', link: 'https://www.dropbox.com/scl/fo/etw3949w9657cibwxh67k/APeysxHQulREhD3abbPAz-o?rlkey=o710bbhwpn55h7va2krmjcack&st=iwgdetb0&dl=0' },
+            { id: 6, subject: 'Tauhid', category: 'SAKJ', year: '2024', link: 'https://www.dropbox.com/scl/fo/q6tqcnrmneibe0r6ms1ru/APZRx-vOjPJlUHXn9VMSRuQ?rlkey=admqub9kyff2wiq6dsv0nseyh&st=04w1unu5&dl=0' },
+            { id: 7, subject: 'Ibadat', category: 'SAKJ', year: '2024', link: 'https://www.dropbox.com/scl/fo/b4e39wddcuumi8d6iouyq/APCoE9Nsmv4OcG3dOSjTyUc?rlkey=u81ncq0sfqvgx4gh7bhsrpat6&st=6a91tkkf&dl=0' },
+            { id: 8, subject: 'Tajwid', category: 'SAKJ', year: '2024', link: 'https://www.dropbox.com/scl/fo/t4uzaccazf9e2ukmbpdwe/APhZJ5tC8hLh1PQdmNlwjM4?rlkey=r58fibnox5ixj3fsqo4v8k5p0&st=67b6ktl7&dl=0' },
+            { id: 9, subject: 'Munakahat', category: 'SAKJ', year: '2024', link: 'https://www.dropbox.com/scl/fo/etw3949w9657cibwxh67k/APeysxHQulREhD3abbPAz-o?rlkey=o710bbhwpn55h7va2krmjcack&st=iwgdetb0&dl=0' },
+            { id: 10, subject: 'Muamalat', category: 'SAKJ', year: '2024', link: 'https://www.dropbox.com/scl/fo/l3k7p35iwp4zrpaoeua29/AKwItrI_aREZbsKonbev8CQ?rlkey=rngfbmldpwqgf0l7l1swdocl5&st=5rd5ll3n&dl=0' },
+            { id: 11, subject: 'Jenayat', category: 'SAKJ', year: '2024', link: 'https://www.dropbox.com/scl/fo/mvx3hyb7gf8dv2st6ra8w/APUaitk93GoU-40tBfJbczY?rlkey=fglxsq9ihbbl8pzgvjdtlyrcx&st=8c1snq52&dl=0' },
+            { id: 12, subject: 'Hadith', category: 'SAKJ', year: '2024', link: 'https://www.dropbox.com/scl/fo/4bpyvy8ogrwfbxvlgbimz/AD2aWhhh-lA-noQxGMjSBQA?rlkey=h8vly9udgpxxo8s4r5lfi35lk&st=wyl226ix&dl=0' },
+            { id: 13, subject: 'Tafsir', category: 'SAKJ', year: '2024', link: 'https://www.dropbox.com/scl/fo/snlhubaidieryw956tgfc/AA4eC_k2bIhQx-VXmbK5YGA?rlkey=koxy8jy43o11o82p5fd8pfluy&st=jr3uixkl&dl=0' },
+            { id: 14, subject: 'Jawi', category: 'SAKJ', year: '2024', link: 'https://www.dropbox.com/scl/fo/ybssqr6aefvgyeqzjux96/AH2sWXsx51FreAbti8qWpbU?rlkey=t6gzppka7mlbbxnwwzgul3mr4&st=vvfl0535&dl=0' },
+            { id: 15, subject: 'Koleksi Soalan SAKJ Lengkap', category: 'SAKJ', year: '2025', link: 'https://www.dropbox.com/scl/fo/c4c3d5i0tu5wlhw4fjnth/AN9FLNyCV8DFyDidI4blFOA?rlkey=qdcvm83xj3e4cmahwzt5fewsh&st=2u6tyhxg&dl=0' },
+            { id: 16, subject: 'Trial UPKK Negeri', category: 'UPKK', year: '2024', link: 'https://www.dropbox.com/scl/fo/yvxp15i4gn6o84zy00ran/ACmr0hs3oCkMpKql0oXNtW4?rlkey=pzp6sbqcjdsxyfro27m6gonhk&st=l8qwz8ga&dl=0' }
+        ];
+
+        const FolderIcon = () => (
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10 text-emerald-600 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+            </svg>
+        );
+
+        const LinkIcon = () => (
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+        );
+
+        function App() {
+            // State
+            const [questions, setQuestions] = useState(initialData);
+            const [search, setSearch] = useState('');
+            const [filterCategory, setFilterCategory] = useState('Semua');
+            const [filterYear, setFilterYear] = useState('Semua');
+            const [isModalOpen, setIsModalOpen] = useState(false);
+
+            // New Entry State
+            const [newSubject, setNewSubject] = useState('');
+            const [newCategory, setNewCategory] = useState('SAKJ');
+            const [newYear, setNewYear] = useState('2024');
+            const [newLink, setNewLink] = useState('');
+
+            const filteredQuestions = useMemo(() => {
+                return questions.filter(q => {
+                    const matchSearch = q.subject.toLowerCase().includes(search.toLowerCase());
+                    const matchCategory = filterCategory === 'Semua' || q.category === filterCategory;
+                    const matchYear = filterYear === 'Semua' || q.year === filterYear;
+                    return matchSearch && matchCategory && matchYear;
+                });
+            }, [questions, search, filterCategory, filterYear]);
+
+            const handleAddQuestion = (e) => {
+                e.preventDefault();
+                if(!newSubject || !newLink) return;
+
+                const newEntry = {
+                    id: Date.now(),
+                    subject: newSubject,
+                    category: newCategory,
+                    year: newYear,
+                    link: newLink
+                };
+                
+                setQuestions([...questions, newEntry]);
+                setIsModalOpen(false);
+                setNewSubject('');
+                setNewLink('');
+            };
+
+            return (
+                <div className="min-h-screen">
+                    {/* Header */}
+                    <header className="bg-emerald-700 text-white shadow-lg">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                            <div className="flex flex-col md:flex-row justify-between items-center">
+                                <div>
+                                    <h1 className="text-3xl font-bold tracking-tight">Pengurusan Bank Soalan</h1>
+                                    <p className="mt-1 text-emerald-100 text-sm">Pusat Akses Soalan SAKJ & UPKK</p>
+                                </div>
+                                <button 
+                                    onClick={() => setIsModalOpen(true)}
+                                    className="mt-4 md:mt-0 bg-white text-emerald-700 hover:bg-emerald-50 px-6 py-2 rounded-lg font-semibold shadow transition-colors flex items-center"
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" />
+                                    </svg>
+                                    Tambah Soalan
+                                </button>
+                            </div>
+                        </div>
+                    </header>
+
+                    {/* Filter Section */}
+                    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                        <div className="bg-white rounded-xl shadow-sm p-6 mb-8 border border-gray-100">
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                {/* Search */}
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-2">Cari Subjek</label>
+                                    <input 
+                                        type="text" 
+                                        placeholder="Cth: Faraid, Bahasa Arab..." 
+                                        value={search}
+                                        onChange={(e) => setSearch(e.target.value)}
+                                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-shadow"
+                                    />
+                                </div>
+
+                                {/* Category Filter */}
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-2">Kategori (UPKK / SAKJ)</label>
+                                    <select 
+                                        value={filterCategory}
+                                        onChange={(e) => setFilterCategory(e.target.value)}
+                                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-emerald-500 focus:border-emerald-500 outline-none bg-white cursor-pointer"
+                                    >
+                                        <option value="Semua">Semua Kategori</option>
+                                        <option value="SAKJ">SAKJ (Sijil Agama Kerajaan Johor)</option>
+                                        <option value="UPKK">UPKK (Ujian Penilaian Kelas Kafa)</option>
+                                    </select>
+                                </div>
+
+                                {/* Year Filter */}
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-2">Tahun</label>
+                                    <select 
+                                        value={filterYear}
+                                        onChange={(e) => setFilterYear(e.target.value)}
+                                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-emerald-500 focus:border-emerald-500 outline-none bg-white cursor-pointer"
+                                    >
+                                        <option value="Semua">Semua Tahun</option>
+                                        <option value="2024">2024</option>
+                                        <option value="2025">2025</option>
+                                        <option value="2026">2026</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Results Count */}
+                        <div className="mb-6 flex justify-between items-center text-sm text-gray-600">
+                            <span>Menjumpai <strong>{filteredQuestions.length}</strong> kertas soalan.</span>
+                        </div>
+
+                        {/* Grid Cards */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                            {filteredQuestions.map((q) => (
+                                <div key={q.id} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow fade-in flex flex-col h-full">
+                                    <FolderIcon />
+                                    
+                                    <div className="flex-grow">
+                                        <div className="flex space-x-2 mb-3">
+                                            <span className={`px-2.5 py-1 text-xs font-semibold rounded-full ${q.category === 'SAKJ' ? 'bg-blue-100 text-blue-800' : 'bg-purple-100 text-purple-800'}`}>
+                                                {q.category}
+                                            </span>
+                                            <span className="px-2.5 py-1 text-xs font-semibold rounded-full bg-gray-100 text-gray-800">
+                                                {q.year}
+                                            </span>
+                                        </div>
+                                        <h3 className="text-lg font-bold text-gray-900 mb-1">{q.subject}</h3>
+                                        <p className="text-sm text-gray-500 mb-4">Bank Soalan Rasmi</p>
+                                    </div>
+
+                                    <a 
+                                        href={q.link} 
+                                        target="_blank" 
+                                        rel="noopener noreferrer"
+                                        className="mt-4 w-full inline-flex justify-center items-center px-4 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-sm font-medium rounded-lg transition-colors"
+                                    >
+                                        <LinkIcon />
+                                        Buka Folder
+                                    </a>
+                                </div>
+                            ))}
+                        </div>
+
+                        {/* Empty State */}
+                        {filteredQuestions.length === 0 && (
+                            <div className="text-center py-20 bg-white rounded-xl border border-gray-200">
+                                <svg className="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                    <path vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                                </svg>
+                                <h3 className="mt-2 text-sm font-medium text-gray-900">Tiada soalan dijumpai</h3>
+                                <p className="mt-1 text-sm text-gray-500">Sila ubah carian atau tapisan anda.</p>
+                            </div>
+                        )}
+                    </main>
+
+                    {/* Add Modal */}
+                    {isModalOpen && (
+                        <div className="fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+                            <div className="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+                                <div className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true" onClick={() => setIsModalOpen(false)}></div>
+                                <span className="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+                                
+                                <div className="inline-block align-bottom bg-white rounded-xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg w-full">
+                                    <form onSubmit={handleAddQuestion}>
+                                        <div className="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                                            <div className="sm:flex sm:items-start">
+                                                <div className="mt-3 text-center sm:mt-0 sm:text-left w-full">
+                                                    <h3 className="text-lg leading-6 font-medium text-gray-900" id="modal-title">
+                                                        Tambah Bank Soalan Baharu
+                                                    </h3>
+                                                    <div className="mt-4 space-y-4">
+                                                        <div>
+                                                            <label className="block text-sm font-medium text-gray-700">Subjek</label>
+                                                            <input type="text" required value={newSubject} onChange={(e)=>setNewSubject(e.target.value)} className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" placeholder="Cth: Lughatul Quran" />
+                                                        </div>
+                                                        <div className="grid grid-cols-2 gap-4">
+                                                            <div>
+                                                                <label className="block text-sm font-medium text-gray-700">Kategori</label>
+                                                                <select value={newCategory} onChange={(e)=>setNewCategory(e.target.value)} className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm">
+                                                                    <option value="SAKJ">SAKJ</option>
+                                                                    <option value="UPKK">UPKK</option>
+                                                                </select>
+                                                            </div>
+                                                            <div>
+                                                                <label className="block text-sm font-medium text-gray-700">Tahun</label>
+                                                                <select value={newYear} onChange={(e)=>setNewYear(e.target.value)} className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm">
+                                                                    <option value="2024">2024</option>
+                                                                    <option value="2025">2025</option>
+                                                                    <option value="2026">2026</option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                        <div>
+                                                            <label className="block text-sm font-medium text-gray-700">Pautan (URL Folder/Drive)</label>
+                                                            <input type="url" required value={newLink} onChange={(e)=>setNewLink(e.target.value)} className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" placeholder="https://..." />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                                            <button type="submit" className="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-emerald-600 text-base font-medium text-white hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 sm:ml-3 sm:w-auto sm:text-sm">
+                                                Simpan
+                                            </button>
+                                            <button type="button" onClick={() => setIsModalOpen(false)} className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">
+                                                Batal
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
