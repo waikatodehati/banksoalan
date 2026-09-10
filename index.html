@@ -9,9 +9,15 @@
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
     <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
-        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f3f4f6; 
+        }
+        .fade-in { 
+            animation: fadeIn 0.3s ease-in-out; 
+        }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
@@ -41,7 +47,8 @@
             { id: 13, subject: 'Tafsir', category: 'SAKJ', year: '2024', link: 'https://www.dropbox.com/scl/fo/snlhubaidieryw956tgfc/AA4eC_k2bIhQx-VXmbK5YGA?rlkey=koxy8jy43o11o82p5fd8pfluy&st=jr3uixkl&dl=0' },
             { id: 14, subject: 'Jawi', category: 'SAKJ', year: '2024', link: 'https://www.dropbox.com/scl/fo/ybssqr6aefvgyeqzjux96/AH2sWXsx51FreAbti8qWpbU?rlkey=t6gzppka7mlbbxnwwzgul3mr4&st=vvfl0535&dl=0' },
             { id: 15, subject: 'Koleksi Soalan SAKJ Lengkap', category: 'SAKJ', year: '2025', link: 'https://www.dropbox.com/scl/fo/c4c3d5i0tu5wlhw4fjnth/AN9FLNyCV8DFyDidI4blFOA?rlkey=qdcvm83xj3e4cmahwzt5fewsh&st=2u6tyhxg&dl=0' },
-            { id: 16, subject: 'Trial UPKK Negeri', category: 'UPKK', year: '2024', link: 'https://www.dropbox.com/scl/fo/yvxp15i4gn6o84zy00ran/ACmr0hs3oCkMpKql0oXNtW4?rlkey=pzp6sbqcjdsxyfro27m6gonhk&st=l8qwz8ga&dl=0' }
+            { id: 16, subject: 'Trial UPKK Negeri', category: 'UPKK', year: '2024', link: 'https://www.dropbox.com/scl/fo/yvxp15i4gn6o84zy00ran/ACmr0hs3oCkMpKql0oXNtW4?rlkey=pzp6sbqcjdsxyfro27m6gonhk&st=l8qwz8ga&dl=0' },
+            { id: 17, subject: 'Percubaan UPKK', category: 'UPKK', year: '2026', link: 'https://www.dropbox.com/scl/fo/tzkxoc2qb9266y26bgmeo/AIMTPdvGKpnMVb2uvDQanbk?rlkey=jwbgod6yvqqd0mnmxb44pjqpl&st=w2130ohd&dl=0' }
         ];
 
         const FolderIcon = () => (
@@ -57,7 +64,6 @@
         );
 
         function App() {
-            // State
             const [questions, setQuestions] = useState(initialData);
             const [search, setSearch] = useState('');
             const [filterCategory, setFilterCategory] = useState('Semua');
@@ -99,11 +105,10 @@
 
             return (
                 <div className="min-h-screen">
-                    {/* Header */}
                     <header className="bg-emerald-700 text-white shadow-lg">
                         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
                             <div className="flex flex-col md:flex-row justify-between items-center">
-                                <div>
+                                <div className="text-center md:text-left">
                                     <h1 className="text-3xl font-bold tracking-tight">Pengurusan Bank Soalan</h1>
                                     <p className="mt-1 text-emerald-100 text-sm">Pusat Akses Soalan SAKJ & UPKK</p>
                                 </div>
@@ -120,7 +125,7 @@
                         </div>
                     </header>
 
-                    {/* Filter Section */}
+                    {}
                     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                         <div className="bg-white rounded-xl shadow-sm p-6 mb-8 border border-gray-100">
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -167,12 +172,11 @@
                             </div>
                         </div>
 
-                        {/* Results Count */}
+                        {}
                         <div className="mb-6 flex justify-between items-center text-sm text-gray-600">
                             <span>Menjumpai <strong>{filteredQuestions.length}</strong> kertas soalan.</span>
                         </div>
 
-                        {/* Grid Cards */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                             {filteredQuestions.map((q) => (
                                 <div key={q.id} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow fade-in flex flex-col h-full">
@@ -206,7 +210,7 @@
 
                         {/* Empty State */}
                         {filteredQuestions.length === 0 && (
-                            <div className="text-center py-20 bg-white rounded-xl border border-gray-200">
+                            <div className="text-center py-20 bg-white rounded-xl border border-gray-200 mt-6">
                                 <svg className="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                                     <path vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
                                 </svg>
@@ -216,7 +220,7 @@
                         )}
                     </main>
 
-                    {/* Add Modal */}
+                    {}
                     {isModalOpen && (
                         <div className="fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
                             <div className="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
